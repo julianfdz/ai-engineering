@@ -1,0 +1,165 @@
+event: token
+data: ##
+
+event: token
+data:  B
+
+event: token
+data: 2
+
+event: token
+data: B
+
+event: token
+data:  Saa
+
+event: token
+data: S
+
+event: token
+data:  Admin
+
+event: token
+data:  Portal
+
+event: token
+data: 
+data: 
+data: 
+
+event: token
+data: ###
+
+event: token
+data:  Task
+
+event: token
+data:  Breakdown
+
+event: token
+data: 
+data: 
+data: 
+
+event: token
+data: |
+
+event: token
+data:  Task
+
+event: token
+data:  |
+
+event: token
+data:  Hours
+
+event: token
+data:  |
+
+event: token
+data:  Cost
+
+event: token
+data:  (
+
+event: token
+data: EUR
+
+event: token
+data: )
+
+event: token
+data:  |
+data: 
+
+event: token
+data: |
+
+event: token
+data: ------
+
+event: token
+data: |
+
+event: token
+data: ------
+
+event: token
+data: :
+
+event: token
+data: |
+
+event: token
+data: ------------
+
+event: token
+data: |
+data: 
+
+event: token
+data: |
+
+event: token
+data:  Requirements
+
+event: token
+data:  analysis
+
+event: token
+data:  and
+
+event: token
+data:  technical
+
+event: token
+data:  design
+
+event: token
+data:  |
+
+event: token
+data:  
+
+event: token
+data: 12
+
+event: token
+data:  |
+
+event: token
+data:  
+
+event: token
+data: 750
+
+event: token
+data:  |
+data: 
+
+event: token
+data: |
+
+event: token
+data:  User
+
+event: token
+data:  authentication
+
+event: token
+data:  with
+
+event: token
+data:  S
+
+event: token
+data: SO
+
+event: token
+data:  (
+
+event: token
+data: Google
+
+e
+…

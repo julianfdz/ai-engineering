@@ -1,0 +1,258 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><title>S03 · comandos y salidas</title><style>
+@page { size: A4; margin: 14mm 13mm; }
+body { font-family: 'Segoe UI', Arial, sans-serif; color: #1d2330; font-size: 10pt; margin: 0; }
+h1 { font-size: 19pt; margin: 0 0 2mm; color: #2f2a8a; }
+.sub { color: #4a5568; margin-bottom: 4mm; font-size: 9.5pt; line-height: 1.45; }
+h2 { font-size: 13pt; color: #fff; background: #3f3fb0; padding: 2mm 3mm; margin: 6mm 0 3mm; border-radius: 1.5mm;
+     break-after: avoid; }
+.intro { font-size: 9.3pt; line-height: 1.45; margin: 0 0 3mm; background: #eef0ff; border-radius: 1.5mm;
+         padding: 2.2mm 3mm; }
+.paso { border: 0.3mm solid #cfd3ea; border-radius: 1.5mm; margin: 0 0 3.5mm; padding: 2.5mm 3mm; }
+.cab { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; break-after: avoid; }
+.tit { font-weight: 700; font-size: 10.8pt; color: #2f2a8a; }
+.diapo { font-size: 8pt; color: #6b7280; white-space: nowrap; }
+.para { font-size: 9.3pt; line-height: 1.42; margin: 1.2mm 0 0; }
+.lab { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7280; margin: 1.8mm 0 0.6mm;
+       break-after: avoid; }
+pre { font-family: Consolas, 'Cascadia Mono', monospace; font-size: 7.4pt; line-height: 1.3; margin: 0;
+      padding: 1.8mm 2.2mm; border-radius: 1mm; white-space: pre-wrap; word-break: break-word; }
+pre.cmd { background: #1c1f2e; color: #f3f6fb; break-inside: avoid; }
+pre.alt { background: #2b2f45; color: #dfe3f5; break-inside: avoid; }
+pre.out { background: #f4f5f9; color: #1d2330; border: 0.25mm solid #e1e3ee; }
+.leer { margin-top: 1.6mm; font-size: 9.1pt; line-height: 1.42; background: #f1fbf5; border-left: 1mm solid #2f9e6a;
+        padding: 1.5mm 2.5mm; break-inside: avoid; }
+.leer b.l { color: #1f7a50; }
+.leer ul { margin: 0.5mm 0 0 4mm; padding: 0; }
+.test { margin-top: 1.4mm; font-size: 8.6pt; background: #ecfdf5; border: 0.25mm solid #a7e3c4; border-radius: 1mm;
+        padding: 1.2mm 2.5mm; break-inside: avoid; }
+.test b { color: #13704a; }
+code { font-family: Consolas, monospace; font-size: 0.92em; background: #eef0f7; padding: 0 0.6mm; border-radius: 0.6mm; }
+</style></head><body><h1>Sesión 3 · Los comandos de la sesión y su salida</h1><div class='sub'>Wrappers de modelos y arquitectura de capas · Máster en AI Engineering (LIDR). Cada comando que se usa en el directo, en orden: <b>para qué sirve</b>, <b>cómo se lanza</b>, la <b>salida real</b> (ejecutada en local el 30/11/2026 sobre la rama <code>session_3_live</code>, con <code>gpt-4o-mini</code> de principal y <code>gpt-4o</code> de respaldo), <b>cómo leerla</b> y el <b>test</b> que lo comprueba. La referencia «diapo N» indica dónde aparece en las diapositivas.</div><h2>0 · Preparar el entorno</h2><div class='intro'>Los comandos se lanzan desde la carpeta <code>estimator/</code>, en la rama <code>session_3_live</code>. El servicio y Redis corren en Docker; Streamlit y los tests, en el ordenador con <code>uv</code>. <b>Las peticiones a <code>/api/v1/estimate</code> llaman al modelo y consumen tokens</b>, salvo cuando la respuesta sale de la caché. Los tests no llaman a ningún modelo ni necesitan Redis.</div><div class='paso'><div class='cab'><div class='tit'>Variables nuevas en .env</div><span class='diapo'>diapo 7</span></div><div class='para'><b>Para qué sirve.</b> La Sesión 3 añade el modelo principal y el de respaldo, el timeout y los reintentos, la URL de Redis, el TTL de la caché y la URL a la que llama Streamlit.</div><div class='lab'>Comando</div><pre class='cmd'>cp .env.example .env        # rellenar OPENAI_API_KEY (y ANTHROPIC_API_KEY si se quiere el respaldo de Claude)
+PRIMARY_MODEL=gpt-4o-mini
+FALLBACK_MODEL=claude-haiku-4-5-20251001
+LLM_TIMEOUT=30
+LLM_RETRIES=2
+REDIS_URL=redis://localhost:6379      # docker compose lo cambia a redis://redis:6379
+CACHE_TTL=86400
+ESTIMATOR_API_BASE_URL=http://localhost:8000</pre><div class='leer'><b class='l'>Cómo leerla.</b> Cualquier cambio en <code>.env</code> exige recrear el contenedor: <code>get_settings()</code> está en caché (<code>@lru_cache</code>) y <code>--reload</code> no lo relee. Basta con <b>una</b> clave de API: el validador solo exige que haya al menos una.</div></div><div class='paso'><div class='cab'><div class='tit'>Levantar el servicio y Redis</div></div><div class='para'><b>Para qué sirve.</b> Construye la imagen, arranca Redis con su healthcheck y después el servicio.</div><div class='lab'>Comando</div><pre class='cmd'>docker compose up -d --build
+docker compose ps
+curl -s localhost:8000/health
+docker compose exec redis redis-cli ping</pre><div class='lab'>En PowerShell</div><pre class='alt'>docker compose up -d --build
+docker compose ps
+Invoke-RestMethod http://localhost:8000/health
+docker compose exec redis redis-cli ping</pre><div class='lab'>Salida</div><pre class='out'>NAME            STATUS
+s03-estimator   Up 20 seconds (healthy)
+s03-redis       Up 2 hours (healthy)
+
+{&quot;status&quot;:&quot;healthy&quot;,&quot;version&quot;:&quot;0.1.0&quot;,&quot;environment&quot;:&quot;development&quot;}
+
+PONG</pre><div class='leer'><b class='l'>Cómo leerla.</b> Los dos contenedores en <b>healthy</b> y Redis responde <code>PONG</code>. Los nombres de los contenedores pueden variar en cada equipo.</div></div><h2>1 · Los tests</h2><div class='paso'><div class='cab'><div class='tit'>uv run pytest -v</div><span class='diapo'>diapo 18</span></div><div class='para'><b>Para qué sirve.</b> 35 tests: caché, wrapper, endpoint SSE y los de la Sesión 2. El Router de LiteLLM y Redis se sustituyen por falsos (<code>fakeredis</code>), así que se ejecutan en segundos y gratis.</div><div class='lab'>Comando</div><pre class='cmd'>uv sync
+uv run pytest -v</pre><div class='lab'>En PowerShell</div><pre class='alt'>uv sync
+uv run pytest -v</pre><div class='lab'>Salida</div><pre class='out'>tests/test_cache.py::test_make_key_is_deterministic PASSED               [  2%]
+tests/test_cache.py::test_make_key_changes_when_inputs_change PASSED     [  5%]
+tests/test_cache.py::test_set_then_get_roundtrips_payload PASSED         [  8%]
+tests/test_cache.py::test_get_returns_none_on_miss PASSED                [ 11%]
+tests/test_cache.py::test_set_applies_ttl PASSED                         [ 14%]
+tests/test_estimate_endpoint.py::test_default_request_returns_validation PASSED [ 17%]
+tests/test_estimate_endpoint.py::test_two_phase_invokes_llm_twice_and_fills_extracted PASSED [ 20%]
+tests/test_estimate_endpoint.py::test_max_tokens_low_propagates_finish_reason_length PASSED [ 22%]
+tests/test_estimate_endpoint.py::test_example_format_json_returns_200 PASSED [ 25%]
+tests/test_estimate_endpoint.py::test_model_override_is_passed_to_provider PASSED [ 28%]
+tests/test_estimate_endpoint.py::test_use_examples_false_omits_examples_block PASSED [ 31%]
+tests/test_estimate_stream.py::test_stream_endpoint_emits_token_and_done_events PASSED [ 34%]
+tests/test_estimate_stream.py::test_stream_endpoint_serialises_multiline_chunk_as_multiple_data_lines PASSED [ 37%]
+tests/test_estimate_stream.py::test_stream_endpoint_rejects_short_transcription PASSED [ 40%]
+tests/test_evaluation.py::test_well_formed_estimation_passes_all_checks PASSED [ 42%]
+tests/test_evaluation.py::test_well_formed_estimation_anthropic_end_turn_passes PASSED [ 45%]
+tests/test_evaluation.py::test_mismatched_total_hours_is_flagged PASSED  [ 48%]
+tests/test_evaluation.py::test_missing_table_is_detected PASSED          [ 51%]
+tests/test_evaluation.py::test_finish_reason_length_fails_check PASSED   [ 54%]
+tests/test_evaluation.py::test_empty_text_scores_zero_and_lists_all_issues PASSED [ 57%]
+tests/test_examples_format.py::test_format_markdown_contains_table_header PASSED [ 60%]
+tests/test_examples_format.py::test_format_json_is_valid_json PASSED     [ 62%]
+tests/test_examples_format.py::test_format_narrative_mentions_hours_and_weeks PASSED [ 65%]
+tests/test_examples_format.py::test_select_examples_zero_returns_empty PASSED [ 68%]
+tests/test_examples_format.py::test_select_examples_caps_at_available PASSED [ 71%]
+tests/test_examples_format.py::test_select_examples_negative_returns_empty PASSED [ 74%]
+tests/test_examples_format.py::test_canonical_examples_have_calibrated_totals PASSED [ 77%]
+tests/test_examples_format.py::test_format_unknown_raises PASSED         [ 80%]
+tests/test_health.py::test_health_returns_200 PASSED                     [ 82%]
+tests/test_llm_wrapper.py::test_estimate_cost_uses_pricing_table PASSED  [ 85%]
+tests/test_llm_wrapper.py::test_complete_returns_normalised_dict_and_caches PASSED [ 88%]
+tests/test_llm_wrapper.py::test_complete_with_model_override_bypasses_router PASSED [ 91%]
+tests/test_llm_wrapper.py::test_thinking_budget_passed_for_anthropic_fallback PASSED [ 94%]
+tests/test_llm_wrapper.py::test_thinking_budget_pads_max_tokens_when_anthropic_override PASSED [ 97%]
+tests/test_llm_wrapper.py::test_complete_stream_yields_chunks_and_caches PASSED [100%]
+============================= 35 passed in 1.88s ==============================</pre><div class='leer'><b class='l'>Cómo leerla.</b> <ul><li><code>test_cache.py</code> (5): la clave es determinista y cambia con el prompt o el modelo; el TTL se aplica.</li><li><code>test_llm_wrapper.py</code> (6): miss → llamada y guardado; hit → sin llamada; <code>model_override</code> se salta el Router.</li><li><code>test_estimate_stream.py</code> (3): eventos <code>token</code> y <code>done</code>; 422 con una transcripción corta.</li></ul></div></div><h2>2 · La caché exact-match</h2><div class='paso'><div class='cab'><div class='tit'>Miss y hit</div><span class='diapo'>diapo 9</span></div><div class='para'><b>Para qué sirve.</b> La misma transcripción dos veces seguidas. La primera llama al modelo y guarda la respuesta en Redis; la segunda sale de Redis sin llamar a nadie.</div><div class='lab'>Comando</div><pre class='cmd'>TRANS=$(jq -Rs . &lt; app/fixtures/long_transcription.txt)
+time curl -s localhost:8000/api/v1/estimate -H &#x27;Content-Type: application/json&#x27; -d &quot;{\&quot;transcription\&quot;:$TRANS}&quot; | jq &#x27;{model, cache_hit, cost_usd, latency_ms}&#x27;
+time curl -s localhost:8000/api/v1/estimate -H &#x27;Content-Type: application/json&#x27; -d &quot;{\&quot;transcription\&quot;:$TRANS}&quot; | jq &#x27;{model, cache_hit, cost_usd, latency_ms}&#x27;</pre><div class='lab'>En PowerShell</div><pre class='alt'>$TRANS = [IO.File]::ReadAllText(&quot;$PWD\app\fixtures\long_transcription.txt&quot;)
+$body = @{transcription=$TRANS} | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://localhost:8000/api/v1/estimate `
+  -ContentType &#x27;application/json; charset=utf-8&#x27; -Body ([Text.Encoding]::UTF8.GetBytes($body)) |
+  Select-Object model, cache_hit, cost_usd, latency_ms</pre><div class='lab'>Salida</div><pre class='out'>── primera ──
+{
+  &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+  &quot;cache_hit&quot;: false,
+  &quot;cost_usd&quot;: 0.0,
+  &quot;latency_ms&quot;: 14548,
+  &quot;tiempo_total_s&quot;: 14.56,
+  &quot;tokens&quot;: 9492,
+  &quot;score&quot;: 0.75
+}
+
+── segunda ──
+{
+  &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+  &quot;cache_hit&quot;: true,
+  &quot;cost_usd&quot;: 0.0,
+  &quot;latency_ms&quot;: 0,
+  &quot;tiempo_total_s&quot;: 0.0,
+  &quot;tokens&quot;: 9492,
+  &quot;score&quot;: 0.75
+}</pre><div class='leer'><b class='l'>Cómo leerla.</b> <ul><li>De <b>14,5 s</b> a <b>0,0 s</b>, y de 9.492 tokens pagados a ninguno.</li><li><code>cost_usd</code> sale 0,0 en las dos: OpenAI devuelve el modelo con fecha (<code>gpt-4o-mini-2024-07-18</code>) y la tabla de precios del wrapper solo conoce <code>gpt-4o-mini</code>. Es un fallo del cálculo de coste, no de la caché (diapo 13).</li></ul></div><div class='test'><b>Lo comprueba:</b> <code>uv run pytest tests/test_llm_wrapper.py::test_complete_returns_normalised_dict_and_caches -v</code></div></div><div class='paso'><div class='cab'><div class='tit'>Mirar dentro de Redis</div><span class='diapo'>diapo 9</span></div><div class='para'><b>Para qué sirve.</b> Las claves son <code>estimation:</code> + el SHA-256 de la entrada. Cada una caduca con el TTL.</div><div class='lab'>Comando</div><pre class='cmd'>docker compose exec redis redis-cli KEYS &#x27;estimation:*&#x27;
+docker compose exec redis redis-cli TTL &lt;clave&gt;
+docker compose exec redis redis-cli FLUSHDB          # borrar toda la caché</pre><div class='lab'>Salida</div><pre class='out'>$ redis-cli KEYS &#x27;estimation:*&#x27;
+estimation:041af0b2976507d1819e87d0f9e6a0701c651773301a0a72c80c489b30b599c5
+
+$ redis-cli TTL estimation:041af0b2976507d1819e87d0f9e6a0701c651773301a0a72c80c489b30b599c5
+604800
+
+$ redis-cli GET estimation:041af0b2976507d1819e87d0f9e6a0701c651773301a0a72c80c489b30b599c5 (primeros 300 caracteres)
+{&quot;estimation&quot;: &quot;## Custom Reservation System for Acme Foods\n\n### Project Summary\nAcme Foods is seeking a comprehensive custom reservation platform for their fifteen restaurants, with plans to expand into Portugal. The system must integrate with their existing loyalty program and the BCN-Touch POS…</pre><div class='leer'><b class='l'>Cómo leerla.</b> El TTL de este ejemplo es de 7 días (<code>CACHE_TTL=604800</code> en el <code>.env</code> local); el valor por defecto es 86.400 s, un día.</div><div class='test'><b>Lo comprueba:</b> <code>uv run pytest tests/test_cache.py::test_set_applies_ttl -v</code></div></div><div class='paso'><div class='cab'><div class='tit'>La caché se invalida sola</div><span class='diapo'>diapo 10</span></div><div class='para'><b>Para qué sirve.</b> Se cambia en <code>app/services/llm_service.py</code> la línea <code>ACTIVE_OUTPUT_PROMPT = PROMPT_OUTPUT_BASIC</code> por <code>PROMPT_OUTPUT_STRUCTURED</code>, se guarda, se repite la petición y después se deja como estaba.</div><div class='lab'>Comando</div><pre class='cmd'>curl -s localhost:8000/api/v1/estimate -H &#x27;Content-Type: application/json&#x27; -d &quot;{\&quot;transcription\&quot;:$TRANS}&quot; | jq &#x27;{cache_hit, latency_ms}&#x27;   # con STRUCTURED
+# ... volver a PROMPT_OUTPUT_BASIC y guardar ...
+curl -s localhost:8000/api/v1/estimate -H &#x27;Content-Type: application/json&#x27; -d &quot;{\&quot;transcription\&quot;:$TRANS}&quot; | jq &#x27;{cache_hit, latency_ms}&#x27;   # con BASIC otra vez</pre><div class='lab'>Salida</div><pre class='out'>{
+  &quot;con PROMPT_OUTPUT_STRUCTURED&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;cache_hit&quot;: false,
+    &quot;cost_usd&quot;: 0.0,
+    &quot;latency_ms&quot;: 8527,
+    &quot;tiempo_total_s&quot;: 8.54,
+    &quot;tokens&quot;: 9131,
+    &quot;score&quot;: 0.75
+  },
+  &quot;de vuelta a PROMPT_OUTPUT_BASIC&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;cache_hit&quot;: true,
+    &quot;cost_usd&quot;: 0.0,
+    &quot;latency_ms&quot;: 27,
+    &quot;tiempo_total_s&quot;: 0.04,
+    &quot;tokens&quot;: 9492,
+    &quot;score&quot;: 0.75
+  },
+  &quot;claves en Redis&quot;: 2
+}</pre><div class='leer'><b class='l'>Cómo leerla.</b> Con el prompt nuevo, la clave cambia y hay <b>miss</b>. Al volver al prompt original, su clave sigue en Redis y hay <b>hit</b>. Todos los mandos de la Sesión 2 viven dentro del system prompt, y el system prompt entero entra en la clave: no hay que borrar nada a mano.</div><div class='test'><b>Lo comprueba:</b> <code>uv run pytest tests/test_cache.py::test_make_key_changes_when_inputs_change -v</code></div></div><h2>3 · El Router de LiteLLM y el fallback</h2><div class='paso'><div class='cab'><div class='tit'>Quién responde de verdad</div><span class='diapo'>diapo 12</span></div><div class='para'><b>Para qué sirve.</b> Cuatro peticiones distintas con la transcripción corta, sin indicar modelo: todas pasan por el Router.</div><div class='lab'>Comando</div><pre class='cmd'>for i in 1 2 3 4; do
+  curl -s localhost:8000/api/v1/estimate -H &#x27;Content-Type: application/json&#x27; -d &quot;{\&quot;transcription\&quot;:\&quot;$(cat app/fixtures/short_transcription.txt) Prueba $i\&quot;}&quot; | jq -r .model
+done</pre><div class='lab'>Salida</div><pre class='out'>[
+  {
+    &quot;peticion&quot;: 1,
+    &quot;model&quot;: &quot;gpt-4o-2024-08-06&quot;,
+    &quot;cache_hit&quot;: false,
+    &quot;cost_usd&quot;: 0.0,
+    &quot;latency_ms&quot;: 3025,
+    &quot;tiempo_total_s&quot;: 3.03,
+    &quot;tokens&quot;: 1831,
+    &quot;score&quot;: 1.0
+  },
+  {
+    &quot;peticion&quot;: 2,
+    &quot;model&quot;: &quot;gpt-4o-2024-08-06&quot;,
+    &quot;cache_hit&quot;: false,
+    &quot;cost_usd&quot;: 0.0,
+    &quot;latency_ms&quot;: 2601,
+    &quot;tiempo_total_s&quot;: 2.62,
+    &quot;tokens&quot;: 1812,
+    &quot;score&quot;: 1.0
+  },
+  {
+    &quot;peticion&quot;: 3,
+    &quot;model&quot;: &quot;gpt-4o-2024-08-06&quot;,
+    &quot;cache_hit&quot;: false,
+    &quot;cost_usd&quot;: 0.0,
+    &quot;latency_ms&quot;: 2679,
+    &quot;tiempo_total_s&quot;: 2.68,
+    &quot;tokens&quot;: 1802,
+    &quot;score&quot;: 1.0
+  },
+  {
+    &quot;peticion&quot;: 4,
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;cache_hit&quot;: false,
+    &quot;cost_usd&quot;: 0.0,
+    &quot;latency_ms&quot;: 4950,
+    &quot;tiempo_total_s&quot;: 4.96,
+    &quot;tokens&quot;: 1873,
+    &quot;score&quot;: 0.75
+  }
+]</pre><div class='leer'><b class='l'>Cómo leerla.</b> <b>Tres de cuatro las respondió <code>gpt-4o</code></b>, el modelo de respaldo (en esta ejecución <code>FALLBACK_MODEL=gpt-4o</code>). El Router tiene los dos despliegues bajo el mismo nombre (<code>model_name="estimator"</code>) y los trata como intercambiables: reparte la carga entre ellos en vez de usar el respaldo solo cuando falla el principal. Se ve también en los logs: <code>llm_call_started model=gpt-4o-mini</code> seguido de <code>llm_call_completed model=gpt-4o</code>.</div></div><div class='paso'><div class='cab'><div class='tit'>Forzar el fallback</div><span class='diapo'>diapo 12</span></div><div class='para'><b>Para qué sirve.</b> Se pone un modelo principal que no existe, se recrea el contenedor y se lanzan tres peticiones nuevas. Después se restaura <code>PRIMARY_MODEL</code>.</div><div class='lab'>Comando</div><pre class='cmd'># .env:  PRIMARY_MODEL=openai/gpt-4o-mini-no-existe
+docker compose up -d --force-recreate estimator
+for i in 1 2 3; do curl -s -o /dev/null -w &quot;%{http_code}\n&quot; localhost:8000/api/v1/estimate \
+  -H &#x27;Content-Type: application/json&#x27; -d &quot;{\&quot;transcription\&quot;:\&quot;...transcripción distinta $i...\&quot;}&quot;; done
+docker compose logs estimator | grep &quot;Error doing the fallback&quot;</pre><div class='lab'>Salida</div><pre class='out'>[
+  {
+    &quot;intento&quot;: 1,
+    &quot;http&quot;: 500
+  },
+  {
+    &quot;intento&quot;: 2,
+    &quot;http&quot;: 200,
+    &quot;model&quot;: &quot;gpt-4o-2024-08-06&quot;,
+    &quot;tiempo_s&quot;: 2.73
+  },
+  {
+    &quot;intento&quot;: 3,
+    &quot;http&quot;: 200,
+    &quot;model&quot;: &quot;gpt-4o-2024-08-06&quot;,
+    &quot;tiempo_s&quot;: 3.93
+  }
+]
+
+── logs ──
+2026-11-30T18:44:25.706949Z [error    ] llm_call_failed                error=&quot;litellm.NotFoundError: OpenAIException - The model `gpt-4o-mini-no-existe` does not exist or you do not have access to it.. Received Model Group=estimator\nAvailable Model Group Fallbacks=[&#x27;estimator&#x27;]\nError doing the fal
+2026-11-30T18:44:25.707054Z [error    ] llm_call_failed                error=&quot;litellm.NotFoundError: OpenAIException - The model `gpt-4o-mini-no-existe` does not exist or you do not have access to it.. Received Model Group=estimator\nAvailable Model Group Fallbacks=[&#x27;estimator&#x27;]\nError doing the fal
+2026-11-30T18:44:25.707107Z [error    ] estimation_endpoint_error      error=&quot;LLM call failed: lit</pre><div class='leer'><b class='l'>Cómo leerla.</b> <ul><li><b>Una de tres acaba en 500</b>; las otras dos responden con <code>gpt-4o</code>.</li><li>El fallback está configurado como <code>fallbacks=[{"estimator": ["estimator"]}]</code>: apunta al mismo grupo, y el Router puede volver a elegir el despliegue roto («Error doing the fallback»).</li><li>Para un fallback fiable, el principal y el respaldo van en grupos distintos: <code>fallbacks=[{"primary": ["fallback"]}]</code>.</li><li>Con <code>ANTHROPIC_API_KEY</code>, el respaldo por defecto es <code>claude-haiku-4-5</code>; sin ella, el respaldo de Claude no puede responder.</li></ul></div></div><h2>4 · Streaming con SSE</h2><div class='paso'><div class='cab'><div class='tit'>POST /api/v1/estimate/stream</div><span class='diapo'>diapo 14-15</span></div><div class='para'><b>Para qué sirve.</b> La estimación llega token a token como eventos SSE. <code>-N</code> desactiva el búfer de curl; sin él parece que no llega nada.</div><div class='lab'>Comando</div><pre class='cmd'>curl -N -X POST localhost:8000/api/v1/estimate/stream -H &#x27;Content-Type: application/json&#x27; \
+  -d &quot;{\&quot;transcription\&quot;:$(jq -Rs . &lt; app/fixtures/short_transcription.txt)}&quot;</pre><div class='lab'>En PowerShell</div><pre class='alt'>$t = [IO.File]::ReadAllText(&quot;$PWD\app\fixtures\short_transcription.txt&quot;)
+[IO.File]::WriteAllText(&quot;$PWD\body.json&quot;, (@{transcription=$t} | ConvertTo-Json))
+curl.exe -N -X POST http://localhost:8000/api/v1/estimate/stream -H &quot;Content-Type: application/json&quot; --data-binary &quot;@body.json&quot;</pre><div class='lab'>Salida</div><pre class='out'>event: token
+data: ##
+event: token
+data:  B
+event: token
+data: 2
+event: token
+data: B
+event: token
+data:  Saa
+event: token
+data: S
+event: token
+data:  Admin
+event: token
+data:  Portal
+…
+
+── tiempos ──
+{
+  &quot;primer_token_s&quot;: 1.34,
+  &quot;total_s&quot;: 4.36,
+  &quot;eventos_token&quot;: 332
+}
+
+── la misma petición otra vez (caché) ──
+{
+  &quot;primer_token_s&quot;: 0.02,
+  &quot;total_s&quot;: 0.02,
+  &quot;eventos_token&quot;: 1,
+  &quot;nota&quot;: &quot;cache hit: la estimación entera llega en un único evento&quot;
+}</pre><div class='leer'><b class='l'>Cómo leerla.</b> <ul><li>Cada fragmento es un evento <code>token</code>; al final llega <code>done</code> con <code>[DONE]</code>, y si algo falla, <code>error</code>.</li><li>El primer token llega en <b>1,34 s</b> y la respuesta completa en 4,36 s: el usuario empieza a leer casi al momento.</li><li>Si la respuesta está en caché, llega entera en un único evento.</li><li>sse-starlette separa los eventos con <code>\r\n\r\n</code>: un cliente que solo busque <code>\n\n</code> no verá ninguno.</li></ul></div><div class='test'><b>Lo comprueba:</b> <code>uv run pytest tests/test_estimate_stream.py -v</code></div></div><div class='paso'><div class='cab'><div class='tit'>El cliente HTML y Streamlit</div><span class='diapo'>diapo 15-16</span></div><div class='para'><b>Para qué sirve.</b> Dos clientes del mismo endpoint. La página HTML lee el stream con <code>fetch</code>; Streamlit es un cliente HTTP en Python que se lanza fuera de Docker.</div><div class='lab'>Comando</div><pre class='cmd'># navegador:
+http://localhost:8000/static/sse_demo.html
+
+# Streamlit:
+uv run streamlit run streamlit_app.py      # → http://localhost:8501</pre><div class='leer'><b class='l'>Cómo leerla.</b> Streamlit no importa el SDK del LLM ni el system prompt: solo hace un POST al endpoint SSE y pinta los tokens. La caché, el fallback y los logs los pone el backend.</div></div><h2>5 · Logs estructurados</h2><div class='paso'><div class='cab'><div class='tit'>APP_ENV=production</div><span class='diapo'>diapo 17</span></div><div class='para'><b>Para qué sirve.</b> En producción, structlog escribe una línea JSON por evento, lista para filtrar con <code>jq</code> o un servicio como Datadog.</div><div class='lab'>Comando</div><pre class='cmd'># .env:  APP_ENV=production
+docker compose up -d --force-recreate estimator
+curl -s localhost:8000/api/v1/estimate -H &#x27;Content-Type: application/json&#x27; -d &quot;{\&quot;transcription\&quot;:$TRANS}&quot; &gt; /dev/null
+docker compose logs estimator | grep &#x27;&quot;event&quot;&#x27; | tail -5</pre><div class='lab'>Salida</div><pre class='out'>{&quot;environment&quot;: &quot;production&quot;, &quot;event&quot;: &quot;application_started&quot;, &quot;level&quot;: &quot;info&quot;, &quot;timestamp&quot;: &quot;2026-11-30T18:44:54.418052Z&quot;}
+{&quot;model_override&quot;: null, &quot;preprocessing&quot;: &quot;none&quot;, &quot;example_format&quot;: &quot;markdown&quot;, &quot;num_examples&quot;: 3, &quot;use_examples&quot;: true, &quot;max_tokens&quot;: 4000, &quot;thinking_budget&quot;: null, &quot;event&quot;: &quot;generating_estimation&quot;, &quot;level&quot;: &quot;info&quot;, &quot;timestamp&quot;: &quot;2026-11-30T18:44:55.228189Z&quot;}
+{&quot;key_prefix&quot;: &quot;estimation:9b38c326c5601&quot;, &quot;event&quot;: &quot;cache_miss&quot;, &quot;level&quot;: &quot;info&quot;, &quot;timestamp&quot;: &quot;2026-11-30T18:44:55.255492Z&quot;}
+{&quot;mode&quot;: &quot;blocking&quot;, &quot;model&quot;: &quot;gpt-4o-mini&quot;, &quot;has_thinking&quot;: false, &quot;event&quot;: &quot;llm_call_started&quot;, &quot;level&quot;: &quot;info&quot;, &quot;timestamp&quot;: &quot;2026-11-30T18:44:55.255572Z&quot;}
+{&quot;model&quot;: &quot;gpt-4o-2024-08-06&quot;, &quot;provider&quot;: &quot;openai&quot;, &quot;input_tokens&quot;: 1492, &quot;output_tokens&quot;: 307, &quot;cost_usd&quot;: 0.0, &quot;latency_ms&quot;: 3353, &quot;finish_reason&quot;: &quot;stop&quot;, &quot;event&quot;: &quot;llm_call_completed&quot;, &quot;level&quot;: &quot;info&quot;, &quot;timestamp&quot;: &quot;2026-11-30T18:44:58.609283Z&quot;}
+{&quot;key_prefix&quot;: &quot;estimation:9b38c326c5601&quot;, &quot;ttl&quot;: 604800, &quot;event&quot;: &quot;cache_stored&quot;, &quot;level&quot;: &quot;info&quot;, &quot;timestamp&quot;: &quot;2026-11-30T18:44:58.609644Z&quot;}</pre><div class='leer'><b class='l'>Cómo leerla.</b> <ul><li><code>cache_miss</code> → <code>llm_call_started</code> → <code>llm_call_completed</code> → <code>cache_stored</code>: la vida entera de una petición.</li><li>Se pidió <code>gpt-4o-mini</code> y respondió <code>gpt-4o</code>: el reparto del Router, visible solo en los logs.</li><li>Para filtrar: <code>docker compose logs estimator | grep llm_call_completed | jq .cost_usd</code>.</li></ul></div></div></body></html>

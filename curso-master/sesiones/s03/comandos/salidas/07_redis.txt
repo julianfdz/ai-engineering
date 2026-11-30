@@ -1,0 +1,8 @@
+$ redis-cli KEYS 'estimation:*'
+estimation:041af0b2976507d1819e87d0f9e6a0701c651773301a0a72c80c489b30b599c5
+
+$ redis-cli TTL estimation:041af0b2976507d1819e87d0f9e6a0701c651773301a0a72c80c489b30b599c5
+604800
+
+$ redis-cli GET estimation:041af0b2976507d1819e87d0f9e6a0701c651773301a0a72c80c489b30b599c5 (primeros 300 caracteres)
+{"estimation": "## Custom Reservation System for Acme Foods\n\n### Project Summary\nAcme Foods is seeking a comprehensive custom reservation platform for their fifteen restaurants, with plans to expand into Portugal. The system must integrate with their existing loyalty program and the BCN-Touch POS…

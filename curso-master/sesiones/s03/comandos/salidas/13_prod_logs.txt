@@ -1,0 +1,6 @@
+{"environment": "production", "event": "application_started", "level": "info", "timestamp": "2026-11-30T18:44:54.418052Z"}
+{"model_override": null, "preprocessing": "none", "example_format": "markdown", "num_examples": 3, "use_examples": true, "max_tokens": 4000, "thinking_budget": null, "event": "generating_estimation", "level": "info", "timestamp": "2026-11-30T18:44:55.228189Z"}
+{"key_prefix": "estimation:9b38c326c5601", "event": "cache_miss", "level": "info", "timestamp": "2026-11-30T18:44:55.255492Z"}
+{"mode": "blocking", "model": "gpt-4o-mini", "has_thinking": false, "event": "llm_call_started", "level": "info", "timestamp": "2026-11-30T18:44:55.255572Z"}
+{"model": "gpt-4o-2024-08-06", "provider": "openai", "input_tokens": 1492, "output_tokens": 307, "cost_usd": 0.0, "latency_ms": 3353, "finish_reason": "stop", "event": "llm_call_completed", "level": "info", "timestamp": "2026-11-30T18:44:58.609283Z"}
+{"key_prefix": "estimation:9b38c326c5601", "ttl": 604800, "event": "cache_stored", "level": "info", "timestamp": "2026-11-30T18:44:58.609644Z"}

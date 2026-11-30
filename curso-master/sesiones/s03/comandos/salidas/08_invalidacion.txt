@@ -1,0 +1,21 @@
+{
+  "con PROMPT_OUTPUT_STRUCTURED": {
+    "model": "gpt-4o-mini-2024-07-18",
+    "cache_hit": false,
+    "cost_usd": 0.0,
+    "latency_ms": 8527,
+    "tiempo_total_s": 8.54,
+    "tokens": 9131,
+    "score": 0.75
+  },
+  "de vuelta a PROMPT_OUTPUT_BASIC": {
+    "model": "gpt-4o-mini-2024-07-18",
+    "cache_hit": true,
+    "cost_usd": 0.0,
+    "latency_ms": 27,
+    "tiempo_total_s": 0.04,
+    "tokens": 9492,
+    "score": 0.75
+  },
+  "claves en Redis": 2
+}

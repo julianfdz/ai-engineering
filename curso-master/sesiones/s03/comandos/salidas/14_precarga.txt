@@ -1,0 +1,2 @@
+claves en Redis: 10
+TTL de una clave: 604793 s

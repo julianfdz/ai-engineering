@@ -1,0 +1,3 @@
+﻿NAME            STATUS
+s03-estimator   Up 20 seconds (healthy)
+s03-redis       Up 2 hours (healthy)

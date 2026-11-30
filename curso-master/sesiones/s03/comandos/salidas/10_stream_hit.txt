@@ -1,0 +1,6 @@
+{
+  "primer_token_s": 0.02,
+  "total_s": 0.02,
+  "eventos_token": 1,
+  "nota": "cache hit: la estimación entera llega en un único evento"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "peticion": 1,
+    "model": "gpt-4o-2024-08-06",
+    "cache_hit": false,
+    "cost_usd": 0.0,
+    "latency_ms": 3025,
+    "tiempo_total_s": 3.03,
+    "tokens": 1831,
+    "score": 1.0
+  },
+  {
+    "peticion": 2,
+    "model": "gpt-4o-2024-08-06",
+    "cache_hit": false,
+    "cost_usd": 0.0,
+    "latency_ms": 2601,
+    "tiempo_total_s": 2.62,
+    "tokens": 1812,
+    "score": 1.0
+  },
+  {
+    "peticion": 3,
+    "model": "gpt-4o-2024-08-06",
+    "cache_hit": false,
+    "cost_usd": 0.0,
+    "latency_ms": 2679,
+    "tiempo_total_s": 2.68,
+    "tokens": 1802,
+    "score": 1.0
+  },
+  {
+    "peticion": 4,
+    "model": "gpt-4o-mini-2024-07-18",
+    "cache_hit": false,
+    "cost_usd": 0.0,
+    "latency_ms": 4950,
+    "tiempo_total_s": 4.96,
+    "tokens": 1873,
+    "score": 0.75
+  }
+]
