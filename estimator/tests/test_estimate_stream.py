@@ -1,3 +1,8 @@
+# ── Julián · Sesión 3 · Tests · el endpoint SSE ───────────────────────────────────
+#
+#   Eventos token y done bien formados, y el evento error cuando el wrapper falla.
+# ──────────────────────────────────────────────────────────────────────────────────
+
 from collections.abc import Iterator
 
 from fastapi.testclient import TestClient

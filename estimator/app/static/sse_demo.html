@@ -1,4 +1,11 @@
 <!DOCTYPE html>
+<!--
+   ── Julián · Sesión 3 · Bloque 6 · el cliente HTML del streaming ─────────────────
+
+   fetch + ReadableStream: lee el cuerpo SSE a trozos y separa los eventos por línea en blanco.
+   Ojo con CRLF: sse-starlette separa con \r\n\r\n; un parser que solo busca \n\n no ve los eventos.
+ ──────────────────────────────────────────────────────────────────────────────────
+-->
 <html lang="en">
 <head>
     <meta charset="UTF-8" />

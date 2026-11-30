@@ -1,3 +1,9 @@
+# ── Julián · Sesión 3 · Bloque 5 · el servicio, ahora delegando en el wrapper ─────
+#
+#   generate_estimation sigue orquestando como en la Sesión 2 (preprocesado, prompt, evaluación),
+#   pero cada llamada al modelo pasa por _invoke_llm → LLMWrapper.complete (caché + fallback + coste).
+# ──────────────────────────────────────────────────────────────────────────────────
+
 """Estimation orchestration: prompt building, optional preprocessing, and dispatch
 to the LLM. The actual provider calls now live in :mod:`app.services.llm_wrapper`,
 so this module focuses on Session 2 concerns (knobs, prompt assembly) while the

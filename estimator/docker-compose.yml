@@ -1,3 +1,9 @@
+# ── Julián · Sesión 3 · Bloque 4 · Redis entra en el stack ────────────────────────
+#
+#   Servicio redis (redis:7-alpine) con healthcheck; el estimator espera a que esté sano.
+#   REDIS_URL se sobreescribe a redis://redis:6379 dentro de la red de Compose.
+# ──────────────────────────────────────────────────────────────────────────────────
+
 # Docker Compose configuration for local development.
 # For production, remove the bind mount and the --reload flag.
 

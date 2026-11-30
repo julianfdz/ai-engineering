@@ -1,3 +1,11 @@
+# ── Julián · Sesión 3 · Bloque 5 · el LLMWrapper con LiteLLM ──────────────────────
+#
+#   MODEL_COSTS + _estimate_cost: el coste por llamada a partir de los tokens.
+#   Router: dos despliegues (principal y respaldo) bajo el mismo nombre «estimator».
+#   complete(): caché → llamada → logs → guardar. complete_stream(): lo mismo, token a token.
+#   _dispatch: con model_override se salta el Router (sin fallback); sin él, va al Router.
+# ──────────────────────────────────────────────────────────────────────────────────
+
 """LiteLLM-backed wrapper that adds provider fallback, exact-match cache, cost tracking,
 and structured logging to every LLM call in the estimator.
 

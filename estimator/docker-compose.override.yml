@@ -1,0 +1,10 @@
+﻿# Override local (Windows) de la Sesión 3: nombres propios de la sesión (s03-*) y los tests montados.
+# Se levanta con:  docker compose -p aieng-s03live up -d --build
+services:
+  estimator:
+    container_name: s03-estimator
+    volumes:
+      - ./app:/app/app
+      - ./tests:/app/tests
+  redis:
+    container_name: s03-redis

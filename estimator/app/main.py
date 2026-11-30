@@ -1,3 +1,9 @@
+# ── Julián · Sesión 3 · Bloques 6 y 8 · arranque, estáticos y logs ────────────────
+#
+#   configure_logging: consola legible en desarrollo y JSON por línea con APP_ENV=production.
+#   /static/sse_demo.html: el cliente HTML del streaming.
+# ──────────────────────────────────────────────────────────────────────────────────
+
 import structlog
 from contextlib import asynccontextmanager
 

@@ -1,3 +1,10 @@
+# ── Julián · Sesión 3 · Bloque 6 · el endpoint SSE ────────────────────────────────
+#
+#   POST /api/v1/estimate: el de la Sesión 2, ahora con cache_hit y cost_usd en la respuesta.
+#   POST /api/v1/estimate/stream: EventSourceResponse con eventos token / done / error.
+#   loop.run_in_executor: el generador del LLM es bloqueante; así no congela el event loop.
+# ──────────────────────────────────────────────────────────────────────────────────
+
 import asyncio
 from collections.abc import AsyncIterator
 

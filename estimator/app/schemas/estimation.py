@@ -1,3 +1,9 @@
+# ── Julián · Sesión 3 · Bloques 4-6 · el contrato ─────────────────────────────────
+#
+#   EstimationResponse gana cache_hit y cost_usd.
+#   StreamEstimationRequest: solo la transcripción, sin los mandos de la Sesión 2.
+# ──────────────────────────────────────────────────────────────────────────────────
+
 from typing import Literal
 
 from pydantic import BaseModel, Field

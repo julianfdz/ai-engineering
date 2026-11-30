@@ -1,3 +1,10 @@
+# ── Julián · Sesión 3 · Bloque 4 · la caché exact-match en Redis ──────────────────
+#
+#   make_key: SHA-256 del system prompt entero + mensaje + modelo + max_tokens + thinking_budget.
+#   Cualquier cambio del prompt (formato, nº de ejemplos, ACTIVE_OUTPUT_PROMPT) da otra clave:
+#   la caché se invalida sola. get / set: si Redis falla, se registra y se sigue sin caché.
+# ──────────────────────────────────────────────────────────────────────────────────
+
 """Exact-match Redis cache for LLM responses.
 
 The cache key is a SHA-256 of the *full* system prompt plus the user message

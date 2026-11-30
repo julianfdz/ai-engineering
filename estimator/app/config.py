@@ -1,3 +1,10 @@
+# ── Julián · Sesión 3 · Bloque 3 · la configuración de la capa nueva ──────────────
+#
+#   PRIMARY_MODEL / FALLBACK_MODEL, LLM_TIMEOUT y LLM_RETRIES: el Router de LiteLLM.
+#   REDIS_URL y CACHE_TTL: la caché. ESTIMATOR_API_BASE_URL: a dónde llama Streamlit.
+#   validate_at_least_one_api_key: basta con una clave, porque el fallback puede ir a otro proveedor.
+# ──────────────────────────────────────────────────────────────────────────────────
+
 from functools import lru_cache
 from typing import Literal
 

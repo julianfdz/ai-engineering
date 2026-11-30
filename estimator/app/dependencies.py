@@ -1,3 +1,9 @@
+# ── Julián · Sesión 3 · Bloque 5 · los singletons ─────────────────────────────────
+#
+#   get_cache y get_llm_wrapper con @lru_cache: una sola conexión a Redis y un solo Router por proceso.
+#   El endpoint de streaming los recibe con Depends(get_llm_wrapper).
+# ──────────────────────────────────────────────────────────────────────────────────
+
 """FastAPI dependency factories for shared singletons (cache and LLM wrapper)."""
 
 from __future__ import annotations

@@ -1,3 +1,9 @@
+# ── Julián · Sesión 3 · Tests · la caché (fakeredis) ──────────────────────────────
+#
+#   La misma entrada da la misma clave; un cambio en el prompt o en el modelo da otra.
+#   Si Redis falla, get devuelve None y set no rompe.
+# ──────────────────────────────────────────────────────────────────────────────────
+
 import fakeredis
 import pytest
 

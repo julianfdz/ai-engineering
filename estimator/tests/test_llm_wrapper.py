@@ -1,3 +1,9 @@
+# ── Julián · Sesión 3 · Tests · el wrapper ────────────────────────────────────────
+#
+#   El Router se sustituye por un falso: miss → llamada y guardado; hit → sin llamada.
+#   model_override va directo a LiteLLM; el coste sale de MODEL_COSTS.
+# ──────────────────────────────────────────────────────────────────────────────────
+
 from types import SimpleNamespace
 from unittest.mock import patch
 

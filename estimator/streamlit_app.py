@@ -1,3 +1,10 @@
+# ── Julián · Sesión 3 · Bloque 7 · Streamlit como cliente HTTP ────────────────────
+#
+#   No importa el SDK del LLM ni el system prompt: solo hace POST al endpoint SSE con httpx.
+#   stream_estimation parsea las líneas «event:» / «data:» y pinta con un placeholder.
+#   Se lanza fuera de Docker: uv run streamlit run streamlit_app.py → http://localhost:8501
+# ──────────────────────────────────────────────────────────────────────────────────
+
 """Streamlit chat UI for the estimator.
 
 Streamlit acts as an HTTP client of the FastAPI service: it POSTs to

@@ -1,3 +1,8 @@
+# ── Julián · Sesión 3 · Tests · el endpoint de la Sesión 2 con el wrapper ─────────
+#
+#   two_phase, max_tokens, json, use_examples y model, ahora pasando por la caché y el wrapper falsos.
+# ──────────────────────────────────────────────────────────────────────────────────
+
 from collections.abc import Iterator
 
 import pytest

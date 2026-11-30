@@ -1,3 +1,9 @@
+# ── Julián · Sesión 3 · Bloque 3 · las dependencias nuevas ────────────────────────
+#
+#   litellm (Router con fallback), redis (caché), sse-starlette (streaming),
+#   streamlit (la interfaz) y httpx (cliente HTTP de Streamlit). En dev: fakeredis para los tests.
+# ──────────────────────────────────────────────────────────────────────────────────
+
 [project]
 name = "estimator"
 version = "0.1.0"
