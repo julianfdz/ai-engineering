@@ -1,3 +1,13 @@
+# ── Julián · Sesión 4 · Bloque 2.1 · el contrato: EstimationResult ────────────────
+#
+#   EstimationRequest (ejercicio previo): formulario tipado con enums y longitudes.
+#   EstimationResult: phases va ANTES de los totales (el LLM genera en orden y solo suma).
+#   Dos model_validator = reglas de negocio: la suma de fases cuadra con el total, y
+#   confianza < 30 obliga a «Out of scope:». Si fallan, Instructor reintenta (fix·retry).
+#   EstimationResponse: el nuevo contrato {result, prompt_version, cached}.
+#
+# ────────────────────────────────────────────────────────────────────────────────
+
 """Request and response models for the estimation endpoint.
 
 Session 4 contract: typed form-style request maps to a typed, validated

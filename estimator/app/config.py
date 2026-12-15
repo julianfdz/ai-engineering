@@ -1,3 +1,10 @@
+# ── Julián · Sesión 4 · Bloque 4.4 · ajustes ──────────────────────────────────────
+#
+#   EMBEDDING_MODEL, SEMANTIC_CACHE_THRESHOLD, SEMANTIC_CACHE_TTL, SEMANTIC_CACHE_LOG_ONLY.
+#   Settings es un singleton (@lru_cache): tras tocar .env hay que recrear el contenedor.
+#
+# ────────────────────────────────────────────────────────────────────────────────
+
 from functools import lru_cache
 from typing import Literal
 

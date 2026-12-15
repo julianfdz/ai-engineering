@@ -1,3 +1,9 @@
+# ── Julián · Sesión 4 · Bloque 3.7 · tests del guardrail de salida ────────────────
+#
+#   enforce_scope_response reescribe la baja confianza y deja pasar el resto.
+#
+# ────────────────────────────────────────────────────────────────────────────────
+
 """Tests for ``enforce_scope_response`` (output filter policy)."""
 
 from __future__ import annotations

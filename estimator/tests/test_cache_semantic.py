@@ -1,3 +1,9 @@
+# ── Julián · Sesión 4 · Bloque 4 · tests de la caché semántica ────────────────────
+#
+#   Bucket, umbral, log-only y fallos de Redis, con mocks de redisvl. Sin red.
+#
+# ────────────────────────────────────────────────────────────────────────────────
+
 """Tests for the semantic cache. Mocked: redisvl needs Redis Stack to run for
 real, so we test the behaviour of ``EstimationSemanticCache`` against a fake
 ``SearchIndex`` and a fake vectorizer.

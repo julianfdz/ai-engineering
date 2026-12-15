@@ -1,3 +1,9 @@
+# ── Julián · Sesión 4 · Cameo Rails · cliente HTTP del servicio IA ────────────────
+#
+#   Un 400 con reason se convierte en GuardrailViolation, que el controlador enseña en rojo.
+#
+# ────────────────────────────────────────────────────────────────────────────────
+
 require "faraday"
 
 module EstimatorAi

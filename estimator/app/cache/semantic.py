@@ -1,3 +1,12 @@
+# ── Julián · Sesión 4 · Bloque 4 · caché semántica con redisvl ────────────────────
+#
+#   Clave compuesta: bucket exacto (prompt_version:project_type:detail_level:
+#   output_format) + embedding de la descripción. lookup busca el vecino más cercano
+#   en el bucket y acierta si similitud ≥ SEMANTIC_CACHE_THRESHOLD (0.85).
+#   Con SEMANTIC_CACHE_LOG_ONLY=true solo registra el acierto, no lo sirve.
+#
+# ────────────────────────────────────────────────────────────────────────────────
+
 """Semantic cache for the estimator.
 
 Two requests are considered the same when:

@@ -1,3 +1,9 @@
+# ── Julián · Sesión 4 · Bloque 2.5 · tests del contrato ───────────────────────────
+#
+#   Tests de los dos model_validator: suma de fases ≠ total, confianza baja sin prefijo.
+#
+# ────────────────────────────────────────────────────────────────────────────────
+
 """Validation tests for the EstimationRequest and EstimationResult contracts."""
 
 from __future__ import annotations

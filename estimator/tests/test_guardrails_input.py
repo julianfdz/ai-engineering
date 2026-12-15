@@ -1,3 +1,9 @@
+# ── Julián · Sesión 4 · Bloque 3.7 · tests de los guardrails de entrada ───────────
+#
+#   Moderation con un cliente falso, regex de inyección y de PII. Sin red.
+#
+# ────────────────────────────────────────────────────────────────────────────────
+
 """Tests for the input guardrails pipeline (moderation, prompt injection, PII)."""
 
 from __future__ import annotations

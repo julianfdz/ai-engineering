@@ -1,3 +1,11 @@
+# ── Julián · Sesión 4 · Bloque 3.2 · guardrails de entrada ────────────────────────
+#
+#   check_input ejecuta tres capas en orden: Moderation de OpenAI (si la API cae, deja
+#   pasar y lo registra), regex de prompt injection y regex de PII (email, IBAN, teléfono).
+#   Política «exception»: lanza InputGuardrailViolation y la petición muere con 400.
+#
+# ────────────────────────────────────────────────────────────────────────────────
+
 """Input guardrails: three layers run before the LLM is called.
 
 1. Moderation (OpenAI Moderation API): blocks hate, violence, sexual content, etc.

@@ -1,3 +1,11 @@
+# ── Julián · Sesión 4 · Bloque 3.4 · guardrail de salida ──────────────────────────
+#
+#   enforce_scope_response: política «filter». Si la confianza < 30 y el resumen no
+#   empieza por «Out of scope:», reescribe la respuesta (coste 0, fase placeholder).
+#   Nunca lanza: es el cinturón por si Instructor agota los reintentos.
+#
+# ────────────────────────────────────────────────────────────────────────────────
+
 """Output guardrails: belt-and-suspenders on top of Pydantic model_validators.
 
 The schema-level validators (in ``app/schemas/estimation.py``) are the first

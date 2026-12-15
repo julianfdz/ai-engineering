@@ -1,3 +1,11 @@
+# ── Julián · Sesión 4 · Bloque 2.3 · endpoint delgado ─────────────────────────────
+#
+#   Sin lógica de negocio: llama a service.estimate() y traduce errores a HTTP.
+#   InputGuardrailViolation → 400 {reason, message}; fallo del LLM/Instructor → 502;
+#   petición mal formada → 422 (Pydantic, antes de entrar).
+#
+# ────────────────────────────────────────────────────────────────────────────────
+
 """POST /api/v1/estimate — typed input, validated structured output.
 
 Error handling mapping:

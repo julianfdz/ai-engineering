@@ -1,3 +1,10 @@
+# ── Julián · Sesión 4 · Bloques 3–4 · fábricas de dependencias ────────────────────
+#
+#   get_openai_client (para Moderation), get_semantic_cache (si no hay Redis Stack
+#   devuelve None y la app sigue) y get_estimation_service, que monta el pipeline.
+#
+# ────────────────────────────────────────────────────────────────────────────────
+
 """FastAPI dependency factories for shared singletons."""
 
 from __future__ import annotations

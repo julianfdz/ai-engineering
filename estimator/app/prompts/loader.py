@@ -1,3 +1,10 @@
+# ── Julián · Sesión 4 · Ejercicio previo · render del prompt versionado ───────────
+#
+#   render_estimation_prompt: carga system.j2, examples.j2 y user.j2 de la versión pedida
+#   y devuelve (system_prompt, user_message). Es el único punto donde se pinta el prompt.
+#
+# ────────────────────────────────────────────────────────────────────────────────
+
 """Jinja2 loader for versioned prompt templates.
 
 The on-disk layout is ``app/prompts/<use_case>/<version>/<role>.j2``. Versioning

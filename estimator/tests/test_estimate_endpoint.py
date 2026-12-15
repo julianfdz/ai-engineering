@@ -1,3 +1,9 @@
+# ── Julián · Sesión 4 · Bloque 2.3 · tests del endpoint ───────────────────────────
+#
+#   Endpoint con un FakeEstimationService: 200, 400 por guardrail, 422 y 502.
+#
+# ────────────────────────────────────────────────────────────────────────────────
+
 """End-to-end tests for POST /api/v1/estimate (structured output).
 
 The pipeline is mocked at the ``EstimationService`` level: the test swaps the

@@ -1,0 +1,11 @@
+# Override local (Windows) de la Sesión 4: nombres de contenedor propios (s04-*).
+# Se levanta con:  docker compose -p aieng-s04live up -d --build
+services:
+  estimator:
+    container_name: s04-estimator
+  redis:
+    container_name: s04-redis
+  estimator-web:
+    container_name: s04-estimator-web
+  postgres:
+    container_name: s04-web-postgres

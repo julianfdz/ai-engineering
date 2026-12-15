@@ -1,3 +1,12 @@
+# ── Julián · Sesión 4 · Bloque 2.3 · Instructor sobre LiteLLM ─────────────────────
+#
+#   self._instructor = instructor.from_litellm(...): un solo wrap, cualquier proveedor.
+#   complete_structured: pide un response_model de Pydantic y reintenta hasta max_retries=6
+#   cuando un validator falla (le devuelve el error al modelo). Usa siempre el modelo
+#   principal, sin pasar por el Router, para que sea determinista.
+#
+# ────────────────────────────────────────────────────────────────────────────────
+
 """LiteLLM-backed wrapper that adds provider fallback, exact-match cache, cost tracking,
 and structured logging to every LLM call in the estimator.
 

@@ -1,3 +1,12 @@
+# ── Julián · Sesión 4 · Bloques 2–4 · EstimationService, el pipeline ──────────────
+#
+#   estimate() en 8 pasos numerados: 1 guardrails de entrada · 2 caché exacta ·
+#   3 caché semántica · 4 prompt · 5 LLM con Instructor · 6 guardrail de salida ·
+#   7 escribir ambas cachés (solo resultados validados) · 8 devolver.
+#   Los guardrails van ANTES de la caché: un acierto de caché no se salta la moderación.
+#
+# ────────────────────────────────────────────────────────────────────────────────
+
 """Pipeline orchestrator. Glue between guardrails, caches, prompt rendering and
 the LLM wrapper. The router holds none of this logic — its only job is to
 translate HTTP errors.
