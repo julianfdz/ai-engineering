@@ -1,6 +1,6 @@
 # ── Julián · Sesión 4 · Bloque 2.3 · tests del endpoint ───────────────────────────
 #
-#   Endpoint con un FakeEstimationService: 200, 400 por guardrail, 422 y 502.
+#   Endpoint con un FakeEstimationService (sin LLM): respuesta estructurada 200 y los 422.
 #
 # ────────────────────────────────────────────────────────────────────────────────
 
