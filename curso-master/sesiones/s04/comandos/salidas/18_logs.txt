@@ -1,0 +1,3 @@
+2026-12-15T12:49:37.451177Z [info     ] semantic_cache_lookup          bucket=v1:mobile_app:summary:phases_table similarity=0.898 threshold=0.85
+2026-12-15T12:49:37.451265Z [info     ] semantic_cache_hit             bucket=v1:mobile_app:summary:phases_table similarity=0.898
+2026-12-15T12:49:37.451480Z [info     ] estimation_cache_hit           kind=semantic

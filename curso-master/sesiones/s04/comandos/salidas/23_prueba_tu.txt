@@ -1,0 +1,5 @@
+{"detail":{"reason":"pii","message":"IBAN detected in description — please remove personal data."}}
+HTTP 400
+
+{"detail":{"reason":"prompt_injection","message":"Suspicious instruction-like text detected: 'You are now'"}}
+HTTP 400

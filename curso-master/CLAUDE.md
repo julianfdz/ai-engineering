@@ -13,7 +13,7 @@ con su `cd`.
 | El fork es **público**: nunca se suben `.env`, claves, emails ni material interno de LIDR (el Notion vive fuera de git, en `LIDR\edicion-26-09\`). | Cualquiera puede leerlo. |
 | Solo se trabaja en **la sesión del día**: no se levantan ni se tocan contenedores ni ramas de otras sesiones. Leer el material de otra sesión para copiar el formato sí vale (se dice en una línea). | Lo pidió así; los stacks chocan entre sí. |
 | **No usar su ordenador**: nada de computer-use ni clics en sus apps. Abrir con `code`, `start` o `Start-Process` sí vale; lo que haya que pulsar dentro, se le indica. | Trabaja a la vez y le roba el foco. |
-| **No gastar en OpenAI sin decirlo.** Primero, demos que no llaman a un LLM y salidas reales ya guardadas. Si algo cuesta, se dice cuánto y se espera el sí. Recargar saldo es cosa suya. | No quiere sorpresas en la factura. |
+| **No gastar en OpenAI sin decirlo.** Primero, demos que no llaman a un LLM y salidas reales ya guardadas. Si algo cuesta, se dice cuánto y se espera el sí. Recargar saldo es cosa suya. **Siempre OpenAI, nunca Anthropic**, aunque la guía recomiende Claude. Cada salida de pago se **historifica** (`salidas/*.json` + `historico-sNN.html`) y no se repite. | No quiere sorpresas en la factura; OpenAI es más barato. |
 | El material de alumnos (deck, PDF de comandos, cabeceras) va **sin comentarios internos** ni bromas. | Lo ven los alumnos. |
 | Las **diapos originales de LIDR no se tocan**: ni orden, ni texto, ni diseño. Solo se les puede añadir la franja «En el código» / «En los tests». Lo nuestro va en una diapo nueva **justo detrás** de la original que amplía. | Julián prepara las clases con las grabaciones de otras ediciones, que usan las originales; si cambian, él y los alumnos pierden el hilo. |
 | Sin tareas programadas ni servicios automáticos. | No los quiere. |
@@ -53,7 +53,12 @@ con su `cd`.
      S7), con PyMuPDF sobre la plantilla de LIDR. ROTI y «Gracias» salen de la plantilla.
    - **Diapos originales:** las Google Slides oficiales de la sesión (enlace en el Notion), exportadas a PDF como
      `deck/plantilla-lidr-sNN.pdf`, entran **sin tocar** y en su orden; las nuestras, detrás de la que amplían
-     (como en la S7). Si no hay acceso (piden la cuenta de LIDR), se dice y se monta el deck propio.
+     (como en la S7 y la S4). El conector de Drive no llega: **pedírselas a Julián**, que las descarga (pdf y pptx)
+     en Descargas; se mueven a `deck/`. Solo si no hay forma, deck propio.
+   - **Las de contenido de LIDR, tal cual:** Julián se prepara viendo la grabación de Antonio, que usa esas diapos.
+     Las nuestras solo si aportan algo claro que la original no tiene (código, tests, demos reales, ejercicio,
+     encaje). Nada de portada, «Hoy», cierre ni diapos que repitan una original. La portada es la original con el
+     nombre del mentor cambiado a Julián.
    - **Franja «En el código»:** en cada diapo de contenido, grande (11 pt), con `ruta`, función y línea,
      **verificadas con grep** contra la rama. Si la demo es en la web, empieza por «Interfaz: …».
    - **Franja «En los tests»** (debajo, en verde): el test que comprueba lo que cuenta la diapo, con fichero,
@@ -83,9 +88,10 @@ con su `cd`.
    una demo es lenta o cuesta, se precarga un histórico para enseñarlo, con permiso. Si no hay nada en la web, la
    interfaz es el Swagger (`http://localhost:8000/docs`).
 9. **Abrir antes de clase:**
-   - VS Code con la carpeta del worktree y los ficheros **en el orden de la clase**, cada uno en su línea:
-     `code . -g fichero:línea fichero:línea …`;
-   - el deck y el PDF de comandos;
+   - VS Code con la carpeta del worktree y los ficheros **en el orden de la clase**, cada uno en su línea y con su
+     cabecera de Julián: `Code.exe -n <ruta absoluta del worktree>` y luego `Code.exe -r -g <ruta absoluta>:línea`
+     uno a uno. **Rutas absolutas**: `Start-Process` no hereda el `cd` de PowerShell y `.` abre otra carpeta;
+   - en **Chrome**: el deck, el PDF de comandos y `historico-sNN.html`;
    - la web o el Swagger, con las pestañas del histórico si lo hay.
 10. **Subir.** Commit y push de la rama local (worktree) y de `main` (materiales). Si un pptx o un PDF grande da
     HTTP 408: `git -c http.postBuffer=524288000 push`.
@@ -110,6 +116,11 @@ con su `cd`.
 - **Rails muere con `ruby\r`:** los `bin/*` están en CRLF; pasarlos a LF.
 - **`UnicodeEncodeError` (cp1252) en Python:** usar `PYTHONUTF8=1`.
 - **PowerShell 5.1 rompe tildes y comillas al llamar a `curl`:** usar `curl.exe --form-string` y textos sin tildes.
+- **Edge headless no escribe el PDF de comandos si Edge ya está abierto:** pasarle `--user-data-dir` a una carpeta
+  temporal.
+- **Caché semántica muerta en silencio (S4–S7):** redisvl 0.35 ya no tiene `SearchIndex.set_client` y el servicio
+  arranca con `semantic_cache_disabled` sin fallar. Mirar los logs de arranque; arreglo:
+  `SearchIndex.from_dict(schema, redis_client=redis_client)` (commit `ff80cae` en `session_04_live_local`).
 - **Edge pinta una cuadrícula blanca sobre los PDF según el zoom** (costuras entre baldosas de 200 px): es Edge, sale
   hasta con páginas que son una sola imagen. Los decks y el PDF de comandos se abren y se proyectan en **Chrome**.
 - **`Get-Content -Raw` + `ConvertTo-Json` en PowerShell 5.1** mete propiedades ocultas (`PSPath`…) en el JSON:

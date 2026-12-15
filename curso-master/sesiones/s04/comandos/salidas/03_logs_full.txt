@@ -1,0 +1,16 @@
+INFO:     127.0.0.1:43440 - "GET /health HTTP/1.1" 200 OK
+2026-12-15T12:46:16.106867Z [warning  ] semantic_cache_disabled        error="'SearchIndex' object has no attribute 'set_client'" error_type=AttributeError reason=setup_failed
+2026-12-15T12:46:16.107899Z [info     ] estimation_request_received    description_chars=64 detail_level=summary output_format=phases_table project_type=web_saas
+2026-12-15T12:46:16.751005Z [info     ] cache_miss                     key_prefix=estimation:v2:bbb46d708a
+2026-12-15T12:46:16.774369Z [info     ] llm_structured_call_started    model=gpt-4o response_model=EstimationResult
+2026-12-15T12:46:19.413568Z [info     ] llm_structured_call_completed  latency_ms=2639 model=gpt-4o provider=openai
+2026-12-15T12:46:19.413738Z [info     ] estimation_generated           confidence_pct=70 latency_ms=2639 model=gpt-4o phases=5 prompt_version=v1 provider=openai total_cost_eur=22500
+2026-12-15T12:46:19.414394Z [info     ] cache_stored                   key_prefix=estimation:v2:bbb46d708a ttl=604800
+INFO:     172.20.0.1:55554 - "POST /api/v1/estimate HTTP/1.1" 200 OK
+2026-12-15T12:46:20.225354Z [info     ] estimation_request_received    description_chars=83 detail_level=medium output_format=phases_table project_type=mobile_app
+2026-12-15T12:46:20.482069Z [info     ] cache_miss                     key_prefix=estimation:v2:3e0c064397
+2026-12-15T12:46:20.488061Z [info     ] llm_structured_call_started    model=gpt-4o response_model=EstimationResult
+2026-12-15T12:46:26.629534Z [info     ] llm_structured_call_completed  latency_ms=6141 model=gpt-4o provider=openai
+2026-12-15T12:46:26.630509Z [info     ] estimation_generated           confidence_pct=70 latency_ms=6141 model=gpt-4o phases=5 prompt_version=v1 provider=openai total_cost_eur=54
+2026-12-15T12:46:26.630938Z [info     ] cache_stored                   key_prefix=estimation:v2:3e0c064397 ttl=604800
+INFO:     172.20.0.1:55556 - "POST /api/v1/estimate HTTP/1.1" 200 OK

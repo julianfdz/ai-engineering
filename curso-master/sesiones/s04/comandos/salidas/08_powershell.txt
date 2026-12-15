@@ -1,0 +1,7 @@
+PS> Invoke-RestMethod ... (description = "short")
+HTTP 422
+{"detail":[{"type":"string_too_short","loc":["body","description"],"msg":"String should have at least 20 characters","input":"short","ctx":{"min_length":20}}]}
+
+PS> Invoke-RestMethod ... (description con +34 612 345 678)
+HTTP 400
+{"detail":{"reason":"pii","message":"Phone number detected in description — please remove personal data."}}

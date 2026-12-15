@@ -1,0 +1,1 @@
+2026-12-15T12:47:00.655014Z [warning  ] semantic_cache_disabled        error="'SearchIndex' object has no attribute 'set_client'" error_type=AttributeError reason=setup_failed

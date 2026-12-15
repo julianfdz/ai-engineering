@@ -1,0 +1,86 @@
+{
+  "$defs": {
+    "Phase": {
+      "description": "One phase in the breakdown of an estimation.",
+      "properties": {
+        "name": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "duration_weeks": {
+          "maximum": 52,
+          "minimum": 1,
+          "title": "Duration Weeks",
+          "type": "integer"
+        },
+        "cost_eur": {
+          "maximum": 1000000,
+          "minimum": 0,
+          "title": "Cost Eur",
+          "type": "integer"
+        },
+        "summary": {
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "duration_weeks",
+        "cost_eur",
+        "summary"
+      ],
+      "title": "Phase",
+      "type": "object"
+    }
+  },
+  "description": "Structured estimation. The two validators below are the business rules\nthat the LLM cannot break \u2014 Instructor will re-prompt the model when one\nof them raises.\n\nField order is deliberate: ``phases`` comes BEFORE the totals so the LLM\ncommits to the per-phase numbers first (autoregressive generation) and\nthen only needs to sum them when filling the totals. Putting totals first\nleads the model to pick a round number and then back-fit phases to it,\nwhich it does very badly arithmetically \u2014 particularly with smaller\nmodels like ``gpt-4o-mini``.",
+  "properties": {
+    "summary": {
+      "maxLength": 1200,
+      "minLength": 10,
+      "title": "Summary",
+      "type": "string"
+    },
+    "confidence_pct": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Confidence Pct",
+      "type": "integer"
+    },
+    "phases": {
+      "items": {
+        "$ref": "#/$defs/Phase"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Phases",
+      "type": "array"
+    },
+    "total_duration_weeks": {
+      "maximum": 104,
+      "minimum": 1,
+      "title": "Total Duration Weeks",
+      "type": "integer"
+    },
+    "total_cost_eur": {
+      "maximum": 2000000,
+      "minimum": 0,
+      "title": "Total Cost Eur",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "summary",
+    "confidence_pct",
+    "phases",
+    "total_duration_weeks",
+    "total_cost_eur"
+  ],
+  "title": "EstimationResult",
+  "type": "object"
+}

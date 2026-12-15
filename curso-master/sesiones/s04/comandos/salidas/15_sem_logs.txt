@@ -1,0 +1,5 @@
+2026-12-15T12:48:44.211424Z [info     ] semantic_cache_miss            bucket=v1:mobile_app:summary:phases_table reason=empty_index
+2026-12-15T12:48:47.840627Z [info     ] semantic_cache_stored          bucket=v1:mobile_app:summary:phases_table ttl=604800
+2026-12-15T12:48:48.835317Z [info     ] semantic_cache_lookup          bucket=v1:mobile_app:summary:phases_table similarity=0.898 threshold=0.85
+2026-12-15T12:48:48.835411Z [info     ] semantic_cache_hit             bucket=v1:mobile_app:summary:phases_table similarity=0.898
+2026-12-15T12:48:48.835505Z [info     ] estimation_cache_hit           kind=semantic

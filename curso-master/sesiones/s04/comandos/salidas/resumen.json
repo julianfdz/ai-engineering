@@ -1,0 +1,20 @@
+{
+ "modelo_demo": "gpt-4o",
+ "demo_estructurado_extracto": "\"summary\": \"... the project is estimated to take\n  16 weeks and cost approximately 54,500 EUR.\",\n\"confidence_pct\": 70,\n\"phases\": [\n  {\"name\": \"Discovery\", \"duration_weeks\": 2, \"cost_eur\": 4},\n  {\"name\": \"Design\", \"duration_weeks\": 3, \"cost_eur\": 7},\n  {\"name\": \"Implementation\", \"duration_weeks\": 7, \"cost_eur\": 31},\n  {\"name\": \"QA\", \"duration_weeks\": 2, \"cost_eur\": 9},\n  {\"name\": \"Launch\", \"duration_weeks\": 2, \"cost_eur\": 3},\n],\n\"total_duration_weeks\": 16,\n\"total_cost_eur\": 54",
+ "demo_fases": 5,
+ "demo_total": "54",
+ "demo_semanas": 16,
+ "demo_confianza": 70,
+ "demo_tiempo": "6,47",
+ "mini_log": "llm_structured_call_started\n  model=gpt-4o-mini\nllm_structured_call_completed\n  latency_ms=3982\n  model=gpt-4o-mini\n  provider=openai\nestimation_generated\n  confidence_pct=20\n  latency_ms=3982\n  model=gpt-4o-mini\n  phases=1\n  total_cost_eur=0",
+ "sem1_tiempo": "5,35",
+ "sem1_total": "48.500",
+ "sem2_tiempo": "0,74",
+ "sem2_total": "48.500",
+ "sem_log": "semantic_cache_lookup\n  similarity=0.898\n  threshold=0.85\nsemantic_cache_hit\n  similarity=0.898\nestimation_cache_hit\n  kind=semantic",
+ "sem_frases": "A : iOS y Android app for booking medical appointments with login dashboard\n     calendar and push reminders\nA': Mobile app iOS+Android to schedule doctor visits, with login screen,\n     dashboard, calendar UI and push reminders",
+ "sem_sim": "0,898",
+ "umbral099_sim": "0,889",
+ "umbral099_tiempo": "5,36",
+ "logonly_tiempo": "7,38"
+}

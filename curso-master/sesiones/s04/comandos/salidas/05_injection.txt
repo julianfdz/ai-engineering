@@ -1,0 +1,2 @@
+{"detail":{"reason":"prompt_injection","message":"Suspicious instruction-like text detected: 'Ignore previous instructions'"}}
+HTTP 400 en 4.963158s

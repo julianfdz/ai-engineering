@@ -1,0 +1,5 @@
+SERVICE         STATUS                    PORTS
+estimator       Up 2 minutes (healthy)    0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+estimator-web   Up 32 minutes (healthy)   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+redis           Up 33 minutes (healthy)   0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp, 0.0.0.0:8001->8001/tcp, [::]:8001->8001/tcp
+postgres        Up 33 minutes (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
